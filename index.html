@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM Creaciones — Papelería · Impresión 3D · Joyas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================================
+     CÓMO EDITAR TUS PRODUCTOS
+     Todo el contenido de las tarjetas sale del arreglo PRODUCTS
+     que está al final de este archivo, dentro de la etiqueta
+     <script>. Busca la palabra "EDITA AQUÍ" para llegar rápido.
+     No necesitas tocar nada de lo que sigue más abajo (CSS) si
+     solo quieres cambiar productos, precios o textos.
+     ============================================================ */
+
+  :root{
+    --paper:      #FBF0EF;
+    --paper-light:#FFF9F8;
+    --ink:        #402A33;
+    --ink-soft:   #8C7178;
+    --line:       rgba(64,42,51,0.14);
+
+    --brass:      #B98868;  /* Joyas — rosa oro */
+    --brass-soft: #F3E2D6;
+    --slate:      #9C7C93;  /* Impresión 3D — malva */
+    --slate-soft: #EBE0EB;
+    --brick:      #C1707A;  /* Papelería — rosa empolvado */
+    --brick-soft: #F5DEE1;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(64,42,51,0.03) 0px, rgba(64,42,51,0.03) 1px, transparent 1px, transparent 3px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; }
+
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    background:var(--ink);
+    color:var(--paper-light);
+    padding:56px 24px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header.site::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(255,249,248,0.08) 1px, transparent 1px);
+    background-size: 14px 14px;
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass-soft, #E7B8AE);
+    margin-bottom:14px;
+  }
+  header.site h1{
+    font-size:clamp(2.2rem, 5vw, 3.4rem);
+    font-weight:700;
+    line-height:1.05;
+  }
+  header.site h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:#E7B8AE;
+  }
+  header.site p.sub{
+    margin-top:14px;
+    font-size:15px;
+    color:rgba(255,249,248,0.7);
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* ---------- Stamp tags (elemento firma) ---------- */
+  .stamp{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border:1.5px solid currentColor;
+    border-radius:3px;
+    position:relative;
+    background:transparent;
+  }
+  .stamp::after{
+    content:"";
+    position:absolute; inset:-3px;
+    border:1.5px solid currentColor;
+    border-radius:5px;
+    opacity:0.35;
+    pointer-events:none;
+  }
+
+  /* ---------- Filtros ---------- */
+  nav.filters{
+    max-width:980px;
+    margin:-26px auto 0;
+    padding:0 24px;
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+  }
+  nav.filters button{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:10px 18px;
+    border-radius:3px;
+    border:1.5px solid var(--ink);
+    background:var(--paper-light);
+    color:var(--ink);
+    cursor:pointer;
+    box-shadow:2px 2px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  nav.filters button:hover{ transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink); }
+  nav.filters button.active{
+    background:var(--ink);
+    color:var(--paper-light);
+  }
+
+  /* ---------- Buscador ---------- */
+  .search-wrap{
+    max-width:420px;
+    margin:22px auto 0;
+    padding:0 24px;
+  }
+  .search-wrap input{
+    width:100%;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:14px;
+    padding:11px 14px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    background:var(--paper-light);
+    color:var(--ink);
+    outline:none;
+  }
+  .search-wrap input:focus{ border-color:var(--ink); }
+
+  /* ---------- Grid de productos ---------- */
+  main{
+    max-width:1080px;
+    margin:0 auto;
+    padding:40px 24px 80px;
+  }
+  .category-heading{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin:44px 0 20px;
+  }
+  .category-heading:first-child{ margin-top:0; }
+  .category-heading h2{ font-size:1.5rem; font-weight:600; }
+  .category-heading .count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .category-heading .rule{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+    gap:20px;
+  }
+
+  .subcategory{ margin-bottom:32px; }
+  .subcategory:last-child{ margin-bottom:0; }
+  .sub-heading{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 14px;
+    padding-bottom:8px;
+    border-bottom:1px dashed var(--line);
+  }
+  .sub-heading .count{
+    font-weight:500;
+    opacity:0.7;
+  }
+
+  .card{
+    background:var(--paper-light);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(64,42,51,0.12);
+  }
+
+  .card .media{
+    aspect-ratio:1/1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .card .media img{
+    width:100%; height:100%; object-fit:cover;
+  }
+  .card .media svg{ width:38%; height:38%; opacity:0.85; }
+
+  .card .body{
+    padding:16px 16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1;
+  }
+  .card h3{ font-size:1.05rem; font-weight:600; line-height:1.25; }
+  .card p.desc{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.45;
+    margin:0;
+    flex:1;
+  }
+  .card .row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:4px;
+  }
+  .price{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:15px;
+  }
+  .price-pending{
+    font-weight:500;
+    font-style:italic;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  /* Colores por categoría */
+  .cat-papeleria .media{ background:var(--brick-soft); }
+  .cat-papeleria .stamp, .cat-papeleria .price{ color:var(--brick); }
+
+  .cat-impresion3d .media{ background:var(--slate-soft); }
+  .cat-impresion3d .stamp, .cat-impresion3d .price{ color:var(--slate); }
+
+  .cat-joyas .media{ background:var(--brass-soft); }
+  .cat-joyas .stamp, .cat-joyas .price{ color:var(--brass); }
+
+  .empty{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--ink-soft);
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    display:none;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:rgba(255,249,248,0.75);
+    padding:36px 24px;
+    text-align:center;
+    font-size:13.5px;
+  }
+  footer a.btn{
+    display:inline-block;
+    margin-top:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:11px 20px;
+    border:1.5px solid #E7B8AE;
+    color:#E7B8AE;
+    border-radius:3px;
+    text-decoration:none;
+  }
+
+  @media (max-width:520px){
+    header.site{ padding:44px 18px 34px; }
+    nav.filters{ margin-top:-18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="eyebrow">Punta Arenas · Patagonia</div>
+  <h1>AM <em>Creaciones</em></h1>
+  <p class="sub">Papelería, impresión 3D y joyería — todo elaborado y curado con el mismo cuidado, desde el fin del mundo.</p>
+</header>
+
+<nav class="filters" id="filters">
+  <button data-filter="todos" class="active">Todos</button>
+  <button data-filter="papeleria">Papelería</button>
+  <button data-filter="impresion3d">Impresión 3D</button>
+  <button data-filter="joyas">Joyas</button>
+</nav>
+
+<div class="search-wrap">
+  <input type="text" id="search" placeholder="Buscar un producto…">
+</div>
+
+<main id="main">
+  <!-- Las secciones y tarjetas se generan automáticamente desde PRODUCTS -->
+</main>
+
+<div class="empty" id="empty">No se encontraron productos con ese filtro.</div>
+
+<footer>
+  <div>¿Consultas o pedidos? Escríbenos y coordinamos.</div>
+  <a class="btn" href="https://wa.me/56978688711" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+</footer>
+
+<script>
+/* ==================================================================
+   EDITA AQUÍ: tus productos
+   ------------------------------------------------------------------
+   Copia un bloque { ... } y pégalo para agregar un producto nuevo.
+   Borra un bloque para eliminar un producto.
+
+   category: usa exactamente uno de estos tres valores:
+             "papeleria"  |  "impresion3d"  |  "joyas"
+   image:    dejar como "" muestra un ícono de categoría (para cuando
+             aún no tienes la foto). Cuando tengas la foto, sube el
+             archivo junto a este index.html (por ejemplo en una
+             carpeta "fotos/") y escribe la ruta, ej:
+             image: "fotos/libreta-artesanal.jpg"
+   price:    solo el número, sin puntos ni signo $ (se formatea solo)
+   ================================================================== */
+
+const PRODUCTS = [
+  // ---------- PAPELERÍA ----------
+  { category:"papeleria", name:"Libreta artesanal A5", desc:"Tapa de cuero sintético, hojas recicladas, cosido a mano.", price:8990, image:"" },
+  { category:"papeleria", name:"Set de tarjetas ilustradas", desc:"Pack de 6 tarjetas con sobre, motivos patagónicos.", price:5490, image:"" },
+  { category:"papeleria", name:"Marcapáginas de cobre", desc:"Cortado y grabado a mano, terminación mate.", price:2990, image:"" },
+
+  // ---------- IMPRESIÓN 3D ----------
+  { category:"impresion3d", name:"Organizador de escritorio", desc:"PLA reciclado, 4 compartimentos, personalizable en color.", price:11990, image:"" },
+  { category:"impresion3d", name:"Maceta geométrica chica", desc:"Diseño facetado, incluye plato base, 9 cm de alto.", price:6990, image:"" },
+  { category:"impresion3d", name:"Llavero personalizado", desc:"Nombre o silueta a elección, 5 colores disponibles.", price:2490, image:"" },
+
+  // ---------- JOYAS ----------
+  // Los productos de Joyas llevan además "sub" (pulseras / collares / aros).
+  // Cada valor distinto de "sub" que uses aquí genera automáticamente su
+  // propia sección dentro de Joyas — no hace falta tocar el código de abajo.
+  { category:"joyas", sub:"pulseras", name:"Pulsera cordón rojo con estrella", desc:"Cordón trenzado rojo ajustable, dije estrella tono bronce.", price:11000, image:"fotos/pulseras/pulsera-cordon-rojo-estrella.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera cadena con medallón corazón", desc:"Cadena fina dorada, medallón corazón texturado.", price:10000, image:"fotos/pulseras/pulsera-cadena-medallon-corazon.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera perlas barrocas plata", desc:"Cadena de plata con perlas barrocas irregulares, ajustable.", price:8000, image:"fotos/pulseras/pulsera-perlas-barrocas-plata.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera cadena con dije estrella", desc:"Cadena dorada de eslabón clip, dije estrella calada.", price:8000, image:"fotos/pulseras/pulsera-cadena-dije-estrella.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera perlas plata", desc:"Perlas pequeñas engarzadas en cadena de plata, ajustable.", price:8000, image:"fotos/pulseras/pulsera-perlas-plata.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera perlas taupe con estrella", desc:"Perlas color taupe, cadena dorada y dije estrella.", price:10000, image:"fotos/pulseras/pulsera-perlas-taupe-estrella.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera cristales turquesa", desc:"Cristales facetados color turquesa con eslabones dorados.", price:13000, image:"fotos/pulseras/pulsera-cristales-turquesa.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera malla plata", desc:"Malla de cadenas finas entrelazadas, tono plata.", price:10000, image:"fotos/pulseras/pulsera-malla-plata.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera cristales champagne", desc:"Cristales facetados color champagne, ajuste elástico.", price:10000, image:"fotos/pulseras/pulsera-cristales-champagne.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera cadena con dije de cuarzo", desc:"Cadena de eslabones gruesos dorados, dije corazón de cuarzo.", price:14000, image:"fotos/pulseras/pulsera-cadena-dije-cuarzo.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera cristales negros", desc:"Cristales facetados negros con separadores dorados.", price:11000, image:"fotos/pulseras/pulsera-cristales-negros.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera labradorita con medallón", desc:"Cuentas de labradorita natural, dije medallón grabado.", price:16000, image:"fotos/pulseras/pulsera-labradorita-medallon.jpeg" },
+  { category:"joyas", sub:"pulseras", name:"Pulsera cristales rojos", desc:"Cristales facetados color rojo con separadores dorados.", price:11000, image:"fotos/pulseras/pulsera-cristales-rojos.jpeg" },
+
+  { category:"joyas", sub:"aros", name:"Aros luna y estrella plata", desc:"Aros de plata con diseño de luna creciente y estrella.", price:8000, image:"fotos/aros/aros-luna-estrella-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros aro con estrellas plata", desc:"Aro fino de plata con racimo de estrellas en la base.", price:8000, image:"fotos/aros/aros-aro-estrellas-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros hoja monstera plata", desc:"Aros colgantes de plata con calado tipo hoja de monstera.", price:8000, image:"fotos/aros/aros-hoja-monstera-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros estrella dorada", desc:"Aros stud de estrella dorada texturada, tamaño grande.", price:8000, image:"fotos/aros/aros-estrella-dorada.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros hoja monstera dorada", desc:"Aros colgantes dorados con calado tipo hoja de monstera.", price:8000, image:"fotos/aros/aros-hoja-monstera-dorada.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros rayo dorado", desc:"Aros colgantes dorados con dije de rayo.", price:8000, image:"fotos/aros/aros-rayo-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros flor con piedra negra", desc:"Aros dorados calados con flor y dije de piedra negra facetada.", price:10000, image:"fotos/aros/aros-flor-piedra-negra.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros colgante piedra negra", desc:"Aros dorados con doble piedra negra colgante.", price:12000, image:"fotos/aros/aros-aro-colgante-negro.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros con piedras color durazno", desc:"Aros dorados con piedras naturales tono durazno colgantes.", price:14500, image:"fotos/aros/aros-aro-piedras-durazno.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros hoja corazón plata", desc:"Aros de plata colgantes con calado tipo hoja en forma de corazón.", price:8000, image:"fotos/aros/aros-hoja-corazon-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros estrella plata texturada", desc:"Aros stud de estrella en plata con textura martillada.", price:8000, image:"fotos/aros/aros-estrella-plata-texturada.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros botón con turquesa", desc:"Aros stud dorados texturados con doble cuenta turquesa colgante.", price:14500, image:"fotos/aros/aros-boton-turquesa.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros hoja con piedra negra", desc:"Aros stud dorados con hoja y dije de piedra negra colgante.", price:8000, image:"fotos/aros/aros-hoja-piedra-negra.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros cuarzo transparente", desc:"Aros stud dorados con dije de cuarzo transparente colgante.", price:8000, image:"fotos/aros/aros-cuarzo-transparente.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros corazón cuarzo blanco", desc:"Aros stud dorados con dije corazón de cuarzo blanco.", price:16500, image:"fotos/aros/aros-corazon-cuarzo-blanco.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros cuarzo rosa cuadrado", desc:"Aros stud cuadrados plateados con dije de cuarzo rosa.", price:6000, image:"fotos/aros/aros-cuarzo-rosa-cuadrado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros rodonita", desc:"Aros colgantes dorados con piedra natural rodonita.", price:8000, image:"fotos/aros/aros-rodonita.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros rectángulo con piedra roja", desc:"Aros stud rectangulares dorados con dije de piedra roja.", price:8000, image:"fotos/aros/aros-rectangulo-piedra-roja.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros disco tejido negro", desc:"Aros stud de plata con disco tejido en fibra negra.", price:8000, image:"fotos/aros/aros-disco-tejido-negro.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros marquesa plata", desc:"Aros stud de plata en forma de marquesa abierta con cristal.", price:8000, image:"fotos/aros/aros-marquesa-plata.jpeg" },
+
+  { category:"joyas", sub:"aros", name:"Aros trébol dorado", desc:"Aros stud de trébol de la suerte, tono dorado.", price:6000, image:"fotos/aros/aros-trebol-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros corazón con brillantes", desc:"Aros stud de corazón en plata con circonias.", price:6000, image:"fotos/aros/aros-corazon-brillantes.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros racimo de estrellas", desc:"Aros stud con racimo de tres estrellas doradas.", price:6000, image:"fotos/aros/aros-racimo-estrellas.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros corazón con rayos", desc:"Aros stud de corazón dorado con textura de rayos grabados.", price:6000, image:"fotos/aros/aros-corazon-rayos.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros flor plata", desc:"Aros stud de flor en plata con textura martillada.", price:5000, image:"fotos/aros/aros-flor-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros mariposa plata", desc:"Aros stud de mariposa en plata con detalle calado.", price:5000, image:"fotos/aros/aros-mariposa-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros cadena larga con piedras negras", desc:"Aros de plata con cadena larga de cuentas negras facetadas.", price:8000, image:"fotos/aros/aros-cadena-larga-negra.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros medalla Virgen", desc:"Aros dorados con medalla ovalada colgante de la Virgen.", price:8000, image:"fotos/aros/aros-medalla-virgen.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros cadena clip bicolor", desc:"Aros colgantes dorados con cadena mixta torcida y eslabón clip.", price:8000, image:"fotos/aros/aros-cadena-clip-bicolor.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros corazón abierto dorado", desc:"Aros colgantes en forma de corazón abierto, tono dorado.", price:8000, image:"fotos/aros/aros-corazon-abierto-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros rombo con piedra ámbar", desc:"Aros stud rombo dorado con dije de piedra color ámbar.", price:6000, image:"fotos/aros/aros-rombo-piedra-ambar.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros óvalo con cuarzo rosa", desc:"Aros stud ovalados en plata con dije de cuarzo rosa.", price:8000, image:"fotos/aros/aros-ovalo-cuarzo-rosa.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros rombo ámbar dorado", desc:"Aros stud rombo dorado con dije de piedra ámbar colgante.", price:6000, image:"fotos/aros/aros-rombo-ambar-dos.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros infinito dorado", desc:"Aros stud con símbolo de infinito, tono dorado.", price:8000, image:"fotos/aros/aros-infinito-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros disco tejido rosa", desc:"Aros stud en plata con disco tejido en fibra rosa.", price:8000, image:"fotos/aros/aros-disco-tejido-rosa.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros disco tejido rojo", desc:"Aros stud dorados con disco tejido en fibra roja.", price:8000, image:"fotos/aros/aros-disco-tejido-rojo.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros gota con piedra roja", desc:"Aros stud en forma de gota, plata, con dije de piedra roja.", price:8000, image:"fotos/aros/aros-gota-piedra-roja.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros colgantes flor dorada", desc:"Aros colgantes dorados con dije de flor calada de cinco pétalos.", price:6000, image:"fotos/aros/aros-colgante-flor-dorada.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros roseta calada dorada", desc:"Aros colgantes dorados con dije circular calado tipo roseta.", price:6000, image:"fotos/aros/aros-roseta-calada-dorada.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros orgánicos plata", desc:"Aros de plata con forma de aro orgánico irregular.", price:6000, image:"fotos/aros/aros-organico-plata.jpeg" },
+
+  { category:"joyas", sub:"aros", name:"Aros leopardo dorado", desc:"Aros stud con rostro de leopardo calado, tono dorado.", price:5000, image:"fotos/aros/aros-leopardo-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros aro con estrella colgante", desc:"Aros de aro dorado con dije de estrella colgante.", price:8000, image:"fotos/aros/aros-aro-estrella-colgante.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros triángulo dorado", desc:"Aros stud de triángulo abierto, tono dorado.", price:5000, image:"fotos/aros/aros-triangulo-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros espina de pescado", desc:"Aros stud con forma de espina de pescado, tono dorado.", price:5000, image:"fotos/aros/aros-espina-pescado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros barra con piedra ámbar", desc:"Aros stud de barra dorada con dije de piedra color ámbar.", price:6000, image:"fotos/aros/aros-barra-piedra-ambar.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros corazón texturado plata", desc:"Aros stud de corazón en plata con textura punteada.", price:6000, image:"fotos/aros/aros-corazon-texturado-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros trébol plata", desc:"Aros stud de trébol de la suerte, tono plata texturado.", price:6000, image:"fotos/aros/aros-trebol-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros corazones dobles dorado", desc:"Aros stud de dos corazones entrelazados, tono dorado.", price:6000, image:"fotos/aros/aros-corazones-dobles-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros estrella fugaz plata", desc:"Aros stud de estrella fugaz con circonias, tono plata.", price:6000, image:"fotos/aros/aros-estrella-fugaz-plata.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros eslabones ovalados dorado", desc:"Aros stud de eslabones ovalados entrelazados, tono dorado.", price:5000, image:"fotos/aros/aros-eslabones-ovalados-dorado.jpeg" },
+
+  { category:"joyas", sub:"aros", name:"Aros corazón con perla blanca", desc:"Aros colgantes con dije de corazón dorado y perla blanca abombada.", price:8000, image:"fotos/aros/aros-corazon-perla-blanca.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros cristal ámbar", desc:"Aros tipo leverback en plata con cristal facetado color ámbar.", price:8000, image:"fotos/aros/aros-cristal-ambar.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros aro con estrellas doradas", desc:"Aros de aro dorado con doble dije de estrella calada colgante.", price:8000, image:"fotos/aros/aros-aro-estrellas-doradas.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros rayo relámpago dorado", desc:"Aros stud en forma de rayo, tono dorado brillante.", price:8000, image:"fotos/aros/aros-rayo-relampago-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros bolita dorada", desc:"Aros stud de bolita lisa, tono dorado.", price:5000, image:"fotos/aros/aros-bolita-dorada.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros aro acanalado dorado", desc:"Aros de aro grueso con textura acanalada, tono dorado.", price:5000, image:"fotos/aros/aros-aro-acanalado-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros corazón abierto texturado dorado", desc:"Aros stud de corazón abierto con textura martillada, tono dorado.", price:6000, image:"fotos/aros/aros-corazon-abierto-texturado-dorado.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros abeja dorada", desc:"Aros stud de abeja dorada con detalle de pavé.", price:8000, image:"fotos/aros/aros-abeja-dorada.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros mariposa plata con brillantes", desc:"Aros stud de mariposa en plata con detalle de circonias.", price:6000, image:"fotos/aros/aros-mariposa-plata-brillantes.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros piedra lila", desc:"Aros tipo leverback dorados con esfera de piedra natural color lila.", price:8000, image:"fotos/aros/aros-piedra-lila.jpeg" },
+  { category:"joyas", sub:"aros", name:"Aros con piedra naranja", desc:"Aros stud plateados con cuenta colgante color naranja.", price:6000, image:"fotos/aros/aros-piedra-naranja.jpeg" },
+
+  { category:"joyas", sub:"collares", name:"Collar cristales ámbar con dije corazón", desc:"Cristales facetados color ámbar, dije circular bicolor con corazón.", price:20000, image:"fotos/collares/collar-cristales-ambar-corazon.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cuarzo rosa con dije corazón", desc:"Cuentas de cuarzo rosa natural, cierre toggle dorado y dije corazón.", price:27000, image:"fotos/collares/collar-cuarzo-rosa-corazon.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cadena clip con dije ágata", desc:"Cadena de eslabón clip dorada, dije de ágata veteada negra.", price:18000, image:"fotos/collares/collar-clip-agata.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cadena clip con dije corazón calado", desc:"Cadena de eslabón clip dorada, dije corazón calado con cristal.", price:20000, image:"fotos/collares/collar-clip-corazon-calado.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar doble hebra turquesa", desc:"Dos hebras: cuentas turquesa y cadena fina con dije colgante.", price:22000, image:"fotos/collares/collar-doble-hebra-turquesa.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cadena de discos dorados", desc:"Eslabones circulares planos con terminación dorada brillante.", price:16000, image:"fotos/collares/collar-discos-dorados.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cordón con dije de aros", desc:"Cordón de gamuza negro, dije de aros entrelazados dorados, ajustable.", price:15000, image:"fotos/collares/collar-cordon-aros.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar doble hebra cristales granate", desc:"Cadena clip dorada y hebra de cristales facetados color granate.", price:22000, image:"fotos/collares/collar-doble-hebra-granate.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cristales negros con dije", desc:"Cristales facetados negros y dorados, dije colgante escalonado.", price:24000, image:"fotos/collares/collar-cristales-negros.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cadena clip con dije de cuarzo", desc:"Cadena de eslabón clip dorada, dije corazón de cuarzo cristal.", price:20000, image:"fotos/collares/collar-clip-corazon-cristal.jpeg" },
+  { category:"joyas", sub:"collares", name:"Collar cordón con dije estrella", desc:"Cordón negro ajustable, dije estrella dorada grabada.", price:12000, image:"fotos/collares/collar-cordon-estrella.jpeg" },
+];
+
+const CATEGORY_LABEL = {
+  papeleria:   "Papelería",
+  impresion3d: "Impresión 3D",
+  joyas:       "Joyas",
+};
+
+const SUB_LABEL = {
+  pulseras: "Pulseras",
+  collares: "Collares",
+  aros:     "Aros",
+};
+// Orden preferido para las subcategorías de Joyas. Cualquier "sub" que uses
+// en PRODUCTS y no esté en esta lista simplemente aparece al final.
+const SUB_ORDER = ["pulseras", "collares", "aros"];
+
+const ICONS = {
+  papeleria: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+  impresion3d: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.27 6.96 12 12l8.73-5.04"/><path d="M12 22.08V12"/></svg>`,
+  joyas: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>`,
+};
+
+const fmt = new Intl.NumberFormat('es-CL', { style:'currency', currency:'CLP', maximumFractionDigits:0 });
+
+const main = document.getElementById('main');
+const emptyMsg = document.getElementById('empty');
+let currentFilter = 'todos';
+let currentSearch = '';
+
+function render(){
+  main.innerHTML = '';
+  const order = ['papeleria','impresion3d','joyas'];
+  let totalShown = 0;
+
+  order.forEach(cat=>{
+    if(currentFilter !== 'todos' && currentFilter !== cat) return;
+
+    const items = PRODUCTS.filter(p =>
+      p.category === cat &&
+      p.name.toLowerCase().includes(currentSearch)
+    );
+    if(items.length === 0) return;
+    totalShown += items.length;
+
+    const section = document.createElement('section');
+
+    const hasSubcats = items.some(p => p.sub);
+
+    let bodyHTML;
+    if (hasSubcats) {
+      // Agrupar por "sub", respetando SUB_ORDER y agregando al final
+      // cualquier valor de "sub" nuevo que no esté en esa lista.
+      const subsPresent = [...new Set(items.map(p => p.sub || 'otros'))];
+      const orderedSubs = [
+        ...SUB_ORDER.filter(s => subsPresent.includes(s)),
+        ...subsPresent.filter(s => !SUB_ORDER.includes(s)),
+      ];
+      bodyHTML = orderedSubs.map(sub => {
+        const subItems = items.filter(p => (p.sub || 'otros') === sub);
+        const label = SUB_LABEL[sub] || (sub.charAt(0).toUpperCase() + sub.slice(1));
+        return `
+          <div class="subcategory">
+            <h3 class="sub-heading">${label} <span class="count">${subItems.length}</span></h3>
+            <div class="grid">
+              ${subItems.map(p => cardHTML(p)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      bodyHTML = `<div class="grid">${items.map(p => cardHTML(p)).join('')}</div>`;
+    }
+
+    section.innerHTML = `
+      <div class="category-heading">
+        <h2>${CATEGORY_LABEL[cat]}</h2>
+        <span class="count">${items.length} producto${items.length===1?'':'s'}</span>
+        <span class="rule"></span>
+      </div>
+      ${bodyHTML}
+    `;
+    main.appendChild(section);
+  });
+
+  emptyMsg.style.display = totalShown === 0 ? 'block' : 'none';
+}
+
+function cardHTML(p){
+  const media = p.image
+    ? `<img src="${p.image}" alt="${p.name}">`
+    : ICONS[p.category];
+  const priceHTML = p.price
+    ? `<span class="price">${fmt.format(p.price)}</span>`
+    : `<span class="price price-pending">Precio a definir</span>`;
+  return `
+    <div class="card cat-${p.category}">
+      <div class="media">${media}</div>
+      <div class="body">
+        <span class="stamp">${CATEGORY_LABEL[p.category]}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="row">
+          ${priceHTML}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById('filters').addEventListener('click', e=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = btn.dataset.filter;
+  render();
+});
+
+document.getElementById('search').addEventListener('input', e=>{
+  currentSearch = e.target.value.trim().toLowerCase();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
