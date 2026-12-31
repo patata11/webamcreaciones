@@ -211,6 +211,7 @@ main { max-width: 1160px; margin: 0 auto; padding: 56px 20px 90px; }
 .subcategory:last-child { margin-bottom: 0; }
 #sub-stickers { --tab: var(--amarillo); }
 #sub-toppers  { --tab: var(--menta); }
+#sub-fiestas  { --tab: var(--lila); }
 #sub-varios   { --tab: var(--naranjo); }
 #sub-llaveros { --tab: var(--rosa); }
 #sub-empresas { --tab: var(--amarillo); }
@@ -552,6 +553,25 @@ const PRODUCTS = [
     desc:"Segunda versión de recetario con diseño distinto. Consulta opciones de personalización.",
     price:0, image:"IMG/papeleria/Recetario2.jpg"
   },
+  {
+    category:"papeleria", sub:"agendas",
+    name:"Agenda para doctora",
+    desc:"Agenda de discos con ilustración, nombre y elástico con placa.",
+    price:0, image:"IMG/papeleria/agenda-doctora.jpg"
+  },
+  {
+    category:"papeleria", sub:"agendas",
+    name:"Cuaderno Libros Leídos",
+    desc:"Para registrar tus lecturas, con la portada y el nombre que elijas.",
+    price:0, image:"IMG/papeleria/cuaderno-libros-leidos.jpg"
+  },
+  {
+    category:"papeleria", sub:"agendas",
+    name:"Carpeta con clip",
+    desc:"Carpeta personalizada con clip metálico para sujetar tus hojas.",
+    price:0, image:"IMG/papeleria/carpeta-clip-1.jpg",
+    mas:["IMG/papeleria/carpeta-clip-2.jpg"]
+  },
 
   // ── PAPELERÍA · stickers ──
   {
@@ -598,6 +618,41 @@ const PRODUCTS = [
     desc:"Set completo de toppers para torta y cupcakes con temática a elección.",
     price:0, image:"IMG/papeleria/Toppers personalizados.jpg"
   },
+  {
+    category:"papeleria", sub:"toppers",
+    name:"Topper de cumpleaños",
+    desc:"Topper con nombre, edad y frases a tu gusto, sobre dos varillas.",
+    price:0, image:"IMG/papeleria/topper-fafyta.jpg"
+  },
+
+  // ── PAPELERÍA · fiestas ──
+  {
+    category:"papeleria", sub:"fiestas",
+    name:"Invitaciones de cumpleaños",
+    desc:"Invitaciones con cinta y broche, con los datos de tu fiesta.",
+    price:0, image:"IMG/papeleria/invitaciones-cumpleanos-2.jpg",
+    mas:["IMG/papeleria/invitaciones-cumpleanos-1.jpg"]
+  },
+  {
+    category:"papeleria", sub:"fiestas",
+    name:"Globos burbuja personalizados",
+    desc:"Globos transparentes con confeti, globos pequeños dentro y tu mensaje.",
+    price:0, image:"IMG/papeleria/globos-burbuja-1.jpg",
+    mas:["IMG/papeleria/globos-burbuja-2.jpg"]
+  },
+  {
+    category:"papeleria", sub:"fiestas",
+    name:"Recuerdos de cumpleaños",
+    desc:"Bolsitas de tela con etiqueta personalizada para tus invitados.",
+    price:0, image:"IMG/papeleria/recuerdos-cumpleanos.jpg"
+  },
+  {
+    category:"papeleria", sub:"fiestas",
+    name:"Álbum con láminas",
+    desc:"Álbum personalizado con sobres de láminas, un regalo distinto para papá.",
+    price:0, image:"IMG/papeleria/album-laminas-1.jpg",
+    mas:["IMG/papeleria/album-laminas-2.jpg"]
+  },
 
   // ── PAPELERÍA · varios ──
   {
@@ -613,7 +668,7 @@ const PRODUCTS = [
     price:0, image:"IMG/papeleria/Mini calendarios.jpg"
   },
   {
-    category:"papeleria", sub:"varios",
+    category:"papeleria", sub:"fiestas",
     name:"Globo personalizado",
     desc:"Globo con mensaje o nombre impreso, perfecto para cumpleaños y celebraciones.",
     price:0, image:"IMG/papeleria/Globo personalizado.jpg"
@@ -642,6 +697,25 @@ const PRODUCTS = [
     desc:"Tarjetas con imán para saludar en fechas especiales, con tu logo y mensaje.",
     price:0, image:"IMG/papeleria/tarjetas-imantadas.jpg", pos:"50% 60%"
   },
+  {
+    category:"papeleria", sub:"varios",
+    name:"Etiquetas personalizadas",
+    desc:"Etiquetas para tus productos, con tu logo, código QR y redes sociales.",
+    price:0, image:"IMG/papeleria/etiquetas-personalizadas.jpg"
+  },
+  {
+    category:"papeleria", sub:"varios",
+    name:"Estampado de poleras",
+    desc:"Poleras con nombre, equipo o ilustración a elección.",
+    price:0, image:"IMG/papeleria/estampado-poleras-1.jpg",
+    mas:["IMG/papeleria/estampado-poleras-2.jpg"]
+  },
+  {
+    category:"papeleria", sub:"varios",
+    name:"Llavero álbum de fotos",
+    desc:"Mini álbum con tus fotos favoritas para llevar en las llaves.",
+    price:0, image:"IMG/papeleria/llavero-album-fotos.jpg"
+  },
 
   // ── IMPRESIÓN 3D · llaveros ──
   {
@@ -656,6 +730,13 @@ const PRODUCTS = [
     name:"Llavero con nombre",
     desc:"Letras y corazón en 3D sobre cordón, con el nombre que quieras.",
     price:0, image:"IMG/impresion3d/llavero-nombre.jpg", pos:"50% 45%"
+  },
+  {
+    category:"impresion3d", sub:"llaveros",
+    name:"Colgante de charms con nombre",
+    desc:"Letras y figuras de colores que forman tu nombre, con broche para colgar.",
+    price:0, image:"IMG/impresion3d/colgante-charms-1.jpg",
+    mas:["IMG/impresion3d/colgante-charms-2.jpg", "IMG/impresion3d/colgante-charms-3.jpg"]
   },
   {
     category:"impresion3d", sub:"llaveros",
@@ -891,6 +972,7 @@ const SUB_LABEL = {
   agendas:  "Agendas & Cuadernos",
   stickers: "Stickers",
   toppers:  "Toppers para Torta",
+  fiestas:  "Fiestas & Recuerdos",
   varios:   "Varios",
   // Impresión 3D
   llaveros: "Llaveros & Clickers",
@@ -901,7 +983,7 @@ const SUB_LABEL = {
   moldes:   "Cortadores de Galleta",
 };
 
-const SUB_ORDER = ["agendas","stickers","toppers","varios","llaveros","empresas","accesorios","figuras","celebraciones","moldes"];
+const SUB_ORDER = ["agendas","stickers","toppers","fiestas","varios","llaveros","empresas","accesorios","figuras","celebraciones","moldes"];
 const CAT_ORDER = ["papeleria","impresion3d"];
 
 const ICONS = {
