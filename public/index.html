@@ -3,449 +3,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AM Creaciones — Papelería · Impresión 3D · Joyas</title>
+<link rel="icon" type="image/png" href="IMG/icono.png">
+<title>AM Creaciones — Papelería · Impresión 3D</title>
+<meta name="description" content="Papelería personalizada e impresión 3D a pedido en Punta Arenas: agendas, cuadernos, stickers, llaveros, regalos corporativos, figuras y cortadores de galleta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-
 :root {
-  --peach-light: #F8CEC0;
-  --salmon:      #EDA899;
-  --rose:        #C27B78;
-  --mauve:       #9C7280;
-  --plum:        #6B5D70;
+  /* Colores del sitio: cámbialos aquí */
+  --base:     #12695F;  /* verde de la base de corte */
+  --menta:    #A5E3DB;
+  --rosa:     #FF94DA;  /* rosa del logo, más suave */
+  --fucsia:   #B42689;  /* magenta del logo */
+  --amarillo: #FFD04A;
+  --naranjo:  #FFB07A;
+  --lila:     #D8C2FA;
+  --fondo:    #FFF4FB;
+  --blanco:   #FFFFFF;
+  --tinta:    #38203F;
+  --tinta-2:  #6F5675;
+  --linea:    #F5D5EA;
 
-  --bg:          #FDF6F3;
-  --bg-card:     #FFFAF8;
-  --ink:         #3A2535;
-  --ink-soft:    #8B6F7A;
-  --line:        rgba(107, 93, 112, 0.14);
-
-  /* Por categoría */
-  --c-pap:       #C27B78;
-  --c-pap-soft:  #F7E8E7;
-  --c-3d:        #9C7280;
-  --c-3d-soft:   #EDE3EA;
-  --c-joy:       #C27B78;
-  --c-joy-soft:  #F9EBE6;
+  --titulos: 'Grandstander', 'Trebuchet MS', sans-serif;
+  --textos:  'Nunito Sans', 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--ink);
+  font-family: var(--textos);
+  font-size: 16px;
+  background: var(--fondo);
+  color: var(--tinta);
   -webkit-font-smoothing: antialiased;
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(237,168,153,0.07) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(156,114,128,0.07) 0%, transparent 50%);
-  min-height: 100vh;
 }
-
-h1, h2, h3 { font-family: 'Playfair Display', serif; }
+h1, h2, h3, h4 { font-family: var(--titulos); line-height: 1.12; text-wrap: balance; }
 a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--fucsia); outline-offset: 3px; }
 
-/* ── HEADER ─────────────────────────────────── */
-header {
-  background: var(--plum);
-  color: #FDF6F3;
-  padding: 52px 24px 48px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-header::before {
-  content: "";
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(circle, rgba(248,206,192,0.10) 1px, transparent 1px);
-  background-size: 18px 18px;
-  pointer-events: none;
-}
-header::after {
-  content: "";
-  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--peach-light), var(--salmon), var(--rose), var(--mauve), var(--plum));
-}
-.header-tag {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--peach-light);
-  opacity: 0.85;
-  margin-bottom: 16px;
-}
-header h1 {
-  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-header h1 em {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--salmon);
-}
-header p.sub {
-  margin-top: 14px;
-  font-size: 15px;
-  font-weight: 300;
-  color: rgba(253,246,243,0.72);
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-}
-
-/* ── FILTROS ─────────────────────────────────── */
-nav.filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  max-width: 900px;
-  margin: -22px auto 0;
-  padding: 0 20px;
-  position: relative;
-  z-index: 10;
-}
-nav.filters button {
-  font-family: 'DM Mono', monospace;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  padding: 10px 20px;
-  border-radius: 40px;
-  border: 1.5px solid var(--plum);
-  background: var(--bg-card);
-  color: var(--plum);
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(107,93,112,0.12);
-  transition: all .18s ease;
-}
-nav.filters button:hover {
-  background: var(--plum);
-  color: #FDF6F3;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(107,93,112,0.22);
-}
-nav.filters button.active {
-  background: var(--plum);
-  color: #FDF6F3;
-  box-shadow: 0 4px 14px rgba(107,93,112,0.28);
-}
-
-/* ── BUSCADOR ────────────────────────────────── */
-.search-wrap {
-  max-width: 440px;
-  margin: 24px auto 0;
-  padding: 0 20px;
-}
-.search-wrap input {
-  width: 100%;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  padding: 12px 18px;
-  border: 1.5px solid var(--line);
-  border-radius: 40px;
-  background: var(--bg-card);
-  color: var(--ink);
-  outline: none;
-  transition: border-color .18s;
-  box-shadow: 0 2px 8px rgba(107,93,112,0.08);
-}
-.search-wrap input::placeholder { color: var(--ink-soft); }
-.search-wrap input:focus { border-color: var(--mauve); }
-
-/* ── MAIN GRID ───────────────────────────────── */
-main {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 44px 20px 100px;
-}
-
-.cat-section { margin-bottom: 56px; }
-
-.cat-heading {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 28px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--line);
-}
-.cat-heading h2 {
-  font-size: 1.6rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.cat-heading .dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.cat-heading .count {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-.cat-heading .rule { flex: 1; }
-
-.subcategory { margin-bottom: 36px; }
-.subcategory:last-child { margin-bottom: 0; }
-.sub-heading {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.sub-heading::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-/* ── CARDS ───────────────────────────────────── */
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(107,93,112,0.14);
-}
-.card .media {
-  aspect-ratio: 1/1;
-  overflow: hidden;
-  position: relative;
-}
-.card .media img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform .4s ease;
-}
-.card:hover .media img { transform: scale(1.04); }
-.card .media .icon-wrap {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-}
-.card .media .icon-wrap svg {
-  width: 40%; height: 40%; opacity: 0.7;
-}
-.card .body {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-.card .pill {
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 20px;
-  align-self: flex-start;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  white-space: nowrap;
+  transition: transform .15s ease;
 }
-.card h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.card p.desc {
-  font-size: 13px;
-  color: var(--ink-soft);
-  line-height: 1.5;
-  flex: 1;
-}
-.card .footer {
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+.btn-amarillo { background: var(--amarillo); color: var(--tinta); }
+.btn-fucsia   { background: var(--fucsia); color: #fff; }
+.btn-borde    { background: transparent; border-color: currentColor; }
+
+/* ── BARRA SUPERIOR ──────────────────────────── */
+header { background: #fff; }
+.barra {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 6px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
+  gap: 16px;
 }
-.price {
-  font-family: 'DM Mono', monospace;
-  font-size: 15px;
-  font-weight: 500;
+.logo img { display: block; height: 92px; width: auto; }
+
+/* ── PORTADA: la base de corte del taller ────── */
+.portada {
+  background-color: var(--base);
+  background-image:
+    linear-gradient(rgba(255,255,255,.20) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.20) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  color: #fff;
+  overflow: hidden;
 }
-.price-pending {
-  font-size: 12px;
-  color: var(--ink-soft);
-  font-style: italic;
-}
-.btn-wa {
-  display: inline-flex;
+.portada-in {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 40px;
   align-items: center;
-  gap: 5px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: #25D366;
-  color: white;
-  text-decoration: none;
-  transition: opacity .15s;
-  white-space: nowrap;
 }
-.btn-wa:hover { opacity: 0.88; }
-.btn-wa svg { width: 13px; height: 13px; fill: white; }
+.portada h1 { font-size: clamp(2.9rem, 6.2vw, 5rem); font-weight: 800; line-height: 1; }
+.portada h1 .a { color: var(--rosa); }
+.portada h1 .b { color: var(--amarillo); }
+.portada p { margin: 20px 0 28px; font-size: 18px; line-height: 1.55; max-width: 38ch; }
+.portada-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Colores por categoría */
-.cat-papeleria .media { background: var(--c-pap-soft); }
-.cat-papeleria .pill  { background: var(--c-pap-soft); color: var(--c-pap); }
-.cat-papeleria .price { color: var(--c-pap); }
-.cat-papeleria .cat-heading .dot { background: var(--c-pap); }
-
-.cat-impresion3d .media { background: var(--c-3d-soft); }
-.cat-impresion3d .pill  { background: var(--c-3d-soft); color: var(--c-3d); }
-.cat-impresion3d .price { color: var(--c-3d); }
-.cat-impresion3d .cat-heading .dot { background: var(--c-3d); }
-
-.cat-joyas .media { background: #FBF0EC; }
-.cat-joyas .pill  { background: #FBF0EC; color: var(--rose); }
-.cat-joyas .price { color: var(--rose); }
-.cat-joyas .cat-heading .dot { background: var(--salmon); }
-
-/* ── EMPTY ───────────────────────────────────── */
-.empty {
-  display: none;
-  text-align: center;
-  padding: 80px 20px;
-  color: var(--ink-soft);
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
+.mesa { position: relative; height: 440px; }
+.mesa img {
+  position: absolute;
+  object-fit: cover;
+  border: 7px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(0,30,26,.35);
 }
+.mesa img:nth-child(1) { width: 40%; height: 285px; left: 0;   top: 24px;  transform: rotate(-6deg); }
+.mesa img:nth-child(2) { width: 36%; height: 250px; right: 0;  top: 0;     transform: rotate(5deg); }
+.mesa img:nth-child(3) { width: 45%; height: 185px; left: 8%;  bottom: 0;  transform: rotate(3deg); }
+.mesa img:nth-child(4) { width: 38%; height: 265px; right: 11%; bottom: 6px; transform: rotate(-3deg); }
 
-/* ── FOOTER ──────────────────────────────────── */
-footer {
-  background: var(--plum);
-  color: rgba(253,246,243,0.80);
-  padding: 48px 24px 40px;
-  text-align: center;
+/* ── CATEGORÍAS Y BUSCADOR ───────────────────── */
+.controles {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: -29px;
   position: relative;
 }
-footer::before {
-  content: "";
-  position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--peach-light), var(--salmon), var(--rose), var(--mauve), var(--plum));
+nav.filters { display: flex; gap: 8px; background: #fff; padding: 8px; border-radius: 20px; box-shadow: 0 6px 18px rgba(56,32,63,.12); }
+nav.filters button {
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  padding: 14px 18px 11px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  white-space: nowrap;
 }
-footer .brand {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.5rem;
-  color: #FDF6F3;
-  margin-bottom: 8px;
+nav.filters button:hover { background: var(--fondo); }
+nav.filters button.active { background: var(--rosa); }
+nav.filters button.active[data-filter=impresion3d] { background: var(--lila); }
+nav.filters button.active[data-filter=todos] { background: var(--amarillo); }
+.search-wrap { flex: 0 1 340px; }
+.search-wrap input {
+  width: 100%;
+  font: inherit;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 6px 18px rgba(56,32,63,.12);
 }
-footer p { font-size: 14px; line-height: 1.7; margin-bottom: 6px; }
-footer a { color: var(--peach-light); }
-.contact-btns {
+.search-wrap input::placeholder { color: var(--tinta-2); opacity: 1; }
+
+/* ── VITRINA IMPRESIÓN 3D ────────────────────── */
+.vitrina { max-width: 1160px; margin: 48px auto 0; padding: 0 20px; }
+.vitrina[hidden] { display: none; }
+.vitrina-in {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  background-color: var(--lila);
+  /* líneas finas, como las capas de una impresión 3D */
+  background-image: repeating-linear-gradient(0deg, rgba(56,32,63,.06) 0 1px, transparent 1px 7px);
+  border-radius: 26px;
+  overflow: hidden;
+}
+.vitrina-txt { padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.vitrina h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.02; }
+.vitrina-txt p { margin: 16px 0 26px; font-size: 17px; line-height: 1.55; max-width: 38ch; }
+.vitrina-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.vitrina-fotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
+  min-height: 460px;
+}
+.foto { position: relative; border: 0; padding: 0; overflow: hidden; border-radius: 16px; background: var(--rosa); }
+.foto:first-child { grid-row: 1 / 3; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.foto:hover img { transform: scale(1.04); }
+.foto span {
+  position: absolute;
+  left: 10px; bottom: 10px;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  padding: 10px 13px 7px;
+  border-radius: 10px;
+  background: var(--amarillo);
+}
+.foto:nth-child(2) span { background: var(--menta); }
+.foto:nth-child(3) span { background: var(--rosa); }
+
+/* ── CATÁLOGO ────────────────────────────────── */
+main { max-width: 1160px; margin: 0 auto; padding: 56px 20px 90px; }
+.cat-section { margin-bottom: 72px; scroll-margin-top: 20px; }
+.cat-section:last-child { margin-bottom: 0; }
+.cat-heading { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
+.cat-heading h2 { font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 800; color: var(--fucsia); }
+.cat-impresion3d .cat-heading h2 { color: #6B3FB5; }
+.cat-heading .count { font-size: 15px; color: var(--tinta-2); white-space: nowrap; }
+
+/* separadores, como pestañas de agenda */
+.subcategory { --tab: var(--rosa); margin-bottom: 40px; scroll-margin-top: 20px; }
+.subcategory:last-child { margin-bottom: 0; }
+#sub-stickers { --tab: var(--amarillo); }
+#sub-toppers  { --tab: var(--menta); }
+#sub-varios   { --tab: var(--naranjo); }
+#sub-llaveros { --tab: var(--rosa); }
+#sub-empresas { --tab: var(--amarillo); }
+#sub-accesorios { --tab: var(--menta); }
+#sub-figuras  { --tab: var(--lila); }
+#sub-celebraciones { --tab: var(--naranjo); }
+#sub-moldes   { --tab: var(--menta); }
+.sub-heading { border-bottom: 4px solid var(--tab); margin-bottom: 20px; }
+.sub-heading h3 {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 12px 18px 8px;
+  border-radius: 14px 14px 0 0;
+  background: var(--tab);
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.card {
+  background: var(--blanco);
+  border: 2px solid var(--linea);
+  border-radius: 20px;
+  overflow: hidden;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
+  flex-direction: column;
+  transition: transform .2s ease;
 }
-.contact-btns a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'DM Sans', sans-serif;
+.card:hover { transform: translateY(-4px); }
+.card .media { aspect-ratio: 1/1; overflow: hidden; background: var(--linea); position: relative; }
+.card .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card .media .icon-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.card .media .icon-wrap svg { width: 40%; height: 40%; }
+.card .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h4 { font-size: 1.12rem; font-weight: 700; }
+.card p.desc { font-size: 14.5px; color: var(--tinta-2); line-height: 1.5; flex: 1; }
+.card .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.price { font-weight: 800; font-size: 17px; }
+.price-pending { font-size: 13px; color: var(--tinta-2); }
+.btn-wa { font-size: 14px; padding: 8px 14px; border-radius: 12px; background: var(--fucsia); color: #fff; }
+.btn-wa svg { width: 14px; height: 14px; }
+
+/* Impresión 3D: tarjetas más grandes que el resto */
+.cat-impresion3d .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.cat-impresion3d .card h4 { font-size: 1.3rem; }
+
+.pasos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; margin-bottom: 36px; }
+.pasos li { display: flex; gap: 14px; font-size: 15px; line-height: 1.5; }
+.pasos .n {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding-top: 5px;
+  border-radius: 14px;
+  background: var(--amarillo);
+  font-family: var(--titulos);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.pasos strong { display: block; font-family: var(--titulos); font-size: 1.1rem; }
+
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.indice button {
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 10px 15px;
+  border: 2px solid var(--linea);
+  border-radius: 12px;
+  background: #fff;
+}
+.indice button:hover { border-color: var(--fucsia); }
+
+/* Productos con varias fotos */
+.tira { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.tira::-webkit-scrollbar { display: none; }
+.tira img { flex: 0 0 100%; scroll-snap-align: start; }
+.gira {
+  position: absolute;
+  bottom: 8px;
+  width: 40px; height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,.92);
+  font-size: 26px;
+  line-height: 34px;
+}
+.gira.ant { right: 54px; }
+.gira.sig { right: 8px; }
+.nfotos {
+  position: absolute;
+  left: 8px; top: 8px;
   font-size: 13px;
-  font-weight: 600;
-  padding: 12px 22px;
-  border-radius: 40px;
-  text-decoration: none;
-  transition: opacity .15s, transform .15s;
-}
-.contact-btns a:hover { opacity: 0.88; transform: translateY(-1px); }
-.contact-btns .wa  { background: #25D366; color: white; }
-.contact-btns .mail { background: transparent; border: 1.5px solid rgba(248,206,192,0.5); color: var(--peach-light); }
-.contact-btns svg { width: 16px; height: 16px; }
-
-footer .made-in {
-  margin-top: 32px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(248,206,192,0.45);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.92);
 }
 
-/* ── RESPONSIVE ──────────────────────────────── */
+.empty { display: none; text-align: center; padding: 20px 20px 100px; color: var(--tinta-2); }
+
+/* ── CONTACTO ────────────────────────────────── */
+footer { background: var(--rosa); padding: 60px 20px 40px; text-align: center; }
+footer h2 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; }
+footer p { margin-top: 12px; line-height: 1.6; font-size: 17px; }
+.contact-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.btn-tinta { background: var(--tinta); color: #fff; }
+footer .made-in { margin-top: 40px; font-size: 14px; }
+
+/* ── CELULAR ─────────────────────────────────── */
+@media (max-width: 860px) {
+  .portada-in { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px 64px; }
+  .controles { flex-direction: column; align-items: stretch; gap: 12px; }
+  nav.filters { justify-content: center; }
+  .search-wrap { flex: none; }
+  .vitrina-in { grid-template-columns: 1fr; }
+  .vitrina-txt { padding: 34px 26px 16px; }
+  .vitrina-fotos { min-height: 0; height: 380px; }
+  .pasos { grid-template-columns: 1fr; }
+}
 @media (max-width: 560px) {
-  header { padding: 40px 16px 38px; }
-  nav.filters { margin-top: -14px; gap: 7px; }
-  nav.filters button { font-size: 10.5px; padding: 8px 14px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-  .card .body { padding: 12px; }
-  main { padding: 36px 12px 80px; }
+  .barra { padding: 12px 14px; }
+  .logo img { height: 68px; }
+  .barra .btn { padding: 9px 13px; font-size: 14px; }
+  .mesa { height: 330px; }
+  .mesa img { border-width: 5px; }
+  .mesa img:nth-child(1) { height: 210px; }
+  .mesa img:nth-child(2) { height: 185px; }
+  .mesa img:nth-child(3) { height: 130px; }
+  .mesa img:nth-child(4) { height: 200px; }
+  .controles, .vitrina { padding-left: 12px; padding-right: 12px; }
+  nav.filters { gap: 4px; padding: 6px; }
+  nav.filters button { flex: 1 1 auto; font-size: 15px; padding: 14px 10px 11px; }
+  .vitrina { margin-top: 32px; }
+  .vitrina-fotos { height: 330px; }
+  main { padding: 44px 12px 70px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cat-impresion3d .grid { grid-template-columns: 1fr 1fr; }
+  .cat-impresion3d .card h4 { font-size: 1rem; }
+  .card .body { padding: 13px; }
+  .card h4 { font-size: 1rem; }
+  .card p.desc { font-size: 13.5px; }
+  .btn-wa { flex: 1; justify-content: center; }
+  .gira.ant { display: none; }  /* en el celular se desliza con el dedo */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-tag">Punta Arenas · Patagonia · Chile</div>
-  <h1>AM <em>Creaciones</em></h1>
-  <p class="sub">Papelería personalizada, impresión 3D y joyería — elaboradas con cariño desde el fin del mundo.</p>
+  <div class="barra">
+    <a class="logo" href="./"><img src="IMG/logo.png" width="989" height="334" alt="AM Creaciones"></a>
+    <a class="btn btn-fucsia" href="https://wa.me/56978688711" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Escríbenos</a>
+  </div>
+  <div class="portada">
+    <div class="portada-in">
+      <div>
+        <h1>Tu idea en <span class="a">papel</span> y en <span class="b">3D</span></h1>
+        <p>Agendas, cuadernos, llaveros y regalos personalizados, hechos con cariño en Punta Arenas.</p>
+        <div class="portada-btns">
+          <button class="btn btn-amarillo" data-ir="papeleria">Ver papelería</button>
+          <button class="btn btn-borde" data-ir="impresion3d">Ver impresión 3D</button>
+        </div>
+      </div>
+      <div class="mesa">
+        <img src="IMG/papeleria/Agenda docente 1.jpg" alt="Agenda docente con flores rosadas y nombre personalizado">
+        <img src="IMG/papeleria/Cuaderno personalizado 2.jpg" alt="Cuaderno personalizado en tonos lila y mármol">
+        <img src="IMG/papeleria/Recetario2.jpg" alt="Recetario personalizado a cuadros rosados">
+        <img src="IMG/impresion3d/llavero-nombre.jpg" alt="Llavero rosado con el nombre Jessy en letras 3D">
+      </div>
+    </div>
+  </div>
 </header>
 
-<nav class="filters" id="filters">
-  <button data-filter="todos" class="active">✦ Todos</button>
+<div class="controles" id="catalogo">
+<nav class="filters" id="filters" aria-label="Categorías">
+  <button data-filter="todos" class="active">Todos</button>
   <button data-filter="papeleria">Papelería</button>
   <button data-filter="impresion3d">Impresión 3D</button>
-  <button data-filter="joyas">Joyas</button>
 </nav>
 
 <div class="search-wrap">
-  <input type="text" id="search" placeholder="Buscar producto…">
+  <input type="text" id="search" placeholder="Buscar producto…" aria-label="Buscar producto">
 </div>
+</div>
+
+<!-- VITRINA DE IMPRESIÓN 3D -->
+<section class="vitrina" id="vitrina">
+  <div class="vitrina-in">
+    <div class="vitrina-txt">
+      <h2>Lo imaginas, lo imprimimos</h2>
+      <p>Llaveros con tu nombre, regalos para tu empresa, adornos y figuras. Elige del catálogo o cuéntanos qué te gustaría crear.</p>
+      <div class="vitrina-btns">
+        <a class="btn btn-fucsia" href="https://wa.me/56978688711?text=Hola!%20Quiero%20cotizar%20una%20impresi%C3%B3n%203D%20%F0%9F%98%8A" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Cotizar mi idea
+        </a>
+        <button class="btn btn-borde" data-ir="impresion3d">Ver catálogo 3D</button>
+      </div>
+    </div>
+    <div class="vitrina-fotos">
+      <button class="foto" data-ir="llaveros"><img src="IMG/impresion3d/clickers-personalizados-1.jpg" alt="Clickers rosados y morados con nombres"><span>Llaveros</span></button>
+      <button class="foto" data-ir="accesorios"><img src="IMG/impresion3d/porta-pocketbac-manzana.jpg" alt="Funda para alcohol gel con forma de manzana" style="object-position:50% 56%"><span>Accesorios</span></button>
+      <button class="foto" data-ir="celebraciones"><img src="IMG/impresion3d/pesebre.jpg" alt="Pesebre y árbol de Navidad impresos en 3D" style="object-position:50% 64%"><span>Celebraciones</span></button>
+    </div>
+  </div>
+</section>
 
 <main id="main"></main>
 <div class="empty" id="empty">No se encontraron productos.</div>
 
 <footer>
-  <div class="brand">AM Creaciones</div>
-  <p>¿Te gustó algo o quieres un pedido personalizado?<br>Escríbenos — con gusto coordinamos.</p>
+  <h2>¿Hacemos algo para ti?</h2>
+  <p>Escríbenos y coordinamos tu pedido personalizado.</p>
   <div class="contact-btns">
-    <a class="wa" href="https://wa.me/56978688711" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <a class="btn btn-tinta" href="https://wa.me/56978688711" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       WhatsApp
     </a>
-    <a class="mail" href="mailto:jpmirandamarquez@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    <a class="btn btn-borde" href="mailto:jpmirandamarquez@gmail.com">
+      <svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
       Correo electrónico
     </a>
   </div>
@@ -455,14 +446,16 @@ footer .made-in {
 <script>
 /* =====================================================
    PRODUCTOS — edita aquí
-   category: "papeleria" | "impresion3d" | "joyas"
+   category: "papeleria" | "impresion3d"
    sub:      agrupa dentro de la categoría (opcional)
-   price:    número sin puntos (se formatea solo)
+   price:    número sin puntos (se formatea solo); 0 = "Precio a consultar"
    image:    ruta relativa desde index.html
+   pos:      qué parte de la foto se ve al recortarla (opcional)
+   mas:      más fotos del mismo producto (opcional)
 ===================================================== */
 const PRODUCTS = [
 
-  // ── PAPELERÍA · Agendas ──────────────────────────
+  // ── PAPELERÍA · agendas ──
   {
     category:"papeleria", sub:"agendas",
     name:"Agenda docente personalizada",
@@ -560,7 +553,7 @@ const PRODUCTS = [
     price:0, image:"IMG/papeleria/Recetario2.jpg"
   },
 
-  // ── PAPELERÍA · Stickers ─────────────────────────
+  // ── PAPELERÍA · stickers ──
   {
     category:"papeleria", sub:"stickers",
     name:"Stickers de vinilo",
@@ -586,7 +579,7 @@ const PRODUCTS = [
     price:0, image:"IMG/papeleria/Stikers4.jpg"
   },
 
-  // ── PAPELERÍA · Toppers ──────────────────────────
+  // ── PAPELERÍA · toppers ──
   {
     category:"papeleria", sub:"toppers",
     name:"Topper para torta personalizado",
@@ -606,7 +599,7 @@ const PRODUCTS = [
     price:0, image:"IMG/papeleria/Toppers personalizados.jpg"
   },
 
-  // ── PAPELERÍA · Varios ───────────────────────────
+  // ── PAPELERÍA · varios ──
   {
     category:"papeleria", sub:"varios",
     name:"Calendario de escritorio",
@@ -643,30 +636,236 @@ const PRODUCTS = [
     desc:"Variedad de productos impresos y personalizados. Consúltanos por tu idea.",
     price:0, image:"IMG/papeleria/Productos personalizados.jpg"
   },
-
-  // ── IMPRESIÓN 3D · Maceteros ─────────────────────
   {
-    category:"impresion3d", sub:"maceteros",
-    name:"Macetero Bulbasaur",
-    desc:"Macetero decorativo con forma de Bulbasaur, impreso en PLA. Ideal para suculentas y cactus.",
-    price:0, image:"IMG/impresion3d/Macetero1.jpg"
+    category:"papeleria", sub:"varios",
+    name:"Tarjetas imantadas",
+    desc:"Tarjetas con imán para saludar en fechas especiales, con tu logo y mensaje.",
+    price:0, image:"IMG/papeleria/tarjetas-imantadas.jpg", pos:"50% 60%"
   },
 
-  // ── IMPRESIÓN 3D · Figuras ───────────────────────
+  // ── IMPRESIÓN 3D · llaveros ──
+  {
+    category:"impresion3d", sub:"llaveros",
+    name:"Clickers personalizados",
+    desc:"Llavero con teclas que hacen clic y forman tu nombre. Colores a elección.",
+    price:0, image:"IMG/impresion3d/clickers-personalizados-1.jpg", pos:"50% 60%",
+    mas:["IMG/impresion3d/clickers-personalizados-2.jpg"]
+  },
+  {
+    category:"impresion3d", sub:"llaveros",
+    name:"Llavero con nombre",
+    desc:"Letras y corazón en 3D sobre cordón, con el nombre que quieras.",
+    price:0, image:"IMG/impresion3d/llavero-nombre.jpg", pos:"50% 45%"
+  },
+  {
+    category:"impresion3d", sub:"llaveros",
+    name:"Llaveros de licenciatura",
+    desc:"Recuerdo para todo el curso, cada uno con el nombre del estudiante.",
+    price:0, image:"IMG/impresion3d/llaveros-licenciatura.jpg", pos:"50% 75%"
+  },
+  {
+    category:"impresion3d", sub:"llaveros",
+    name:"Llavero cassette con código Spotify",
+    desc:"Cassette en miniatura con un código de Spotify. Cuéntanos qué canción quieres.",
+    price:0, image:"IMG/impresion3d/llavero-cassette-spotify.jpg"
+  },
+  {
+    category:"impresion3d", sub:"llaveros",
+    name:"Llaveros temáticos",
+    desc:"Como este sartén con huevo frito. Pídelo con la temática que te guste.",
+    price:0, image:"IMG/impresion3d/llaveros-tematicos.jpg", pos:"50% 65%"
+  },
+  {
+    category:"impresion3d", sub:"llaveros",
+    name:"Clicker BTS",
+    desc:"Clicker con teclas y diseño de BTS, ideal para fans.",
+    price:0, image:"IMG/impresion3d/clicker-bts.jpg", pos:"50% 55%"
+  },
+
+  // ── IMPRESIÓN 3D · empresas ──
+  {
+    category:"impresion3d", sub:"empresas",
+    name:"Clicker corporativo",
+    desc:"Llavero clicker con el logo de tu empresa.",
+    price:0, image:"IMG/impresion3d/clicker-corporativo-1.jpg",
+    mas:["IMG/impresion3d/clicker-corporativo-2.jpg"]
+  },
+  {
+    category:"impresion3d", sub:"empresas",
+    name:"Llaveros corporativos",
+    desc:"Llaveros con el logo de tu empresa, taller o equipo.",
+    price:0, image:"IMG/impresion3d/llaveros-corporativos-1.jpg", pos:"50% 60%",
+    mas:["IMG/impresion3d/llaveros-corporativos-2.jpg"]
+  },
+  {
+    category:"impresion3d", sub:"empresas",
+    name:"Lapicero corporativo",
+    desc:"Organizador de lápices para el escritorio, con tu logo al frente.",
+    price:0, image:"IMG/impresion3d/lapicero-corporativo.jpg", pos:"50% 65%"
+  },
+  {
+    category:"impresion3d", sub:"empresas",
+    name:"Set de regalo personalizado",
+    desc:"Recetario y llavero a juego. Combinamos papelería e impresión 3D en un mismo regalo.",
+    price:0, image:"IMG/impresion3d/regalos-personalizados.jpg", pos:"50% 50%"
+  },
+
+  // ── IMPRESIÓN 3D · accesorios ──
+  {
+    category:"impresion3d", sub:"accesorios",
+    name:"Porta toalla nova",
+    desc:"Soporte para el rollo de toalla de papel, en dos colores.",
+    price:0, image:"IMG/impresion3d/porta-toalla-nova.jpg", pos:"50% 60%"
+  },
+  {
+    category:"impresion3d", sub:"accesorios",
+    name:"Porta Pocketbac manzana",
+    desc:"Funda con forma de manzana para tu alcohol gel. Un lindo regalo para profesoras.",
+    price:0, image:"IMG/impresion3d/porta-pocketbac-manzana.jpg"
+  },
+  {
+    category:"impresion3d", sub:"accesorios",
+    name:"Porta Pocketbac Minnie",
+    desc:"Funda de Minnie en animal print para tu alcohol gel.",
+    price:0, image:"IMG/impresion3d/porta-pocketbac-minnie.jpg", pos:"50% 60%"
+  },
+  {
+    category:"impresion3d", sub:"accesorios",
+    name:"Porta rímel y llavero abridor",
+    desc:"Porta rímel y llavero de corazón para abrir latas.",
+    price:0, image:"IMG/impresion3d/porta-rimel-abridor.jpg", pos:"50% 70%"
+  },
+  {
+    category:"impresion3d", sub:"accesorios",
+    name:"Tapas para lata",
+    desc:"Tapa reutilizable para cubrir tu lata de bebida.",
+    price:0, image:"IMG/impresion3d/tapas-para-lata-1.jpg", pos:"50% 55%",
+    mas:["IMG/impresion3d/tapas-para-lata-2.jpg"]
+  },
+
+  // ── IMPRESIÓN 3D · figuras ──
+  {
+    category:"impresion3d", sub:"figuras",
+    name:"Busto de personaje",
+    desc:"Busto impreso en 3D con gran nivel de detalle. Consúltanos por el que buscas.",
+    price:0, image:"IMG/impresion3d/Figuras personalizadas2.jpg", pos:"50% 38%"
+  },
   {
     category:"impresion3d", sub:"figuras",
     name:"Figuras personalizadas",
     desc:"Figuras decorativas impresas en 3D según tu diseño o temática favorita. Colores a elección.",
-    price:0, image:"IMG/impresion3d/Figuras personalizadas.jpg"
+    price:0, image:"IMG/impresion3d/Figuras personalizadas.jpg", pos:"55% 50%"
   },
   {
     category:"impresion3d", sub:"figuras",
-    name:"Figuras personalizadas (set 2)",
-    desc:"Segunda opción de figuras impresas en 3D. Personajes, miniaturas y decoración a pedido.",
-    price:0, image:"IMG/impresion3d/Figuras personalizadas2.jpg"
+    name:"Macetero Bulbasaur",
+    desc:"Macetero decorativo con forma de Bulbasaur, impreso en PLA. Ideal para suculentas y cactus.",
+    price:0, image:"IMG/impresion3d/Macetero1.jpg", pos:"38% 50%"
   },
 
-  // ── IMPRESIÓN 3D · Moldes de galleta ────────────
+  // ── IMPRESIÓN 3D · celebraciones ──
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Chiche navideño con nombre",
+    desc:"Adorno para el árbol con el nombre que elijas. También listo para regalo.",
+    price:0, image:"IMG/impresion3d/chiche-con-nombre-1.jpg", pos:"50% 65%",
+    mas:["IMG/impresion3d/chiche-con-nombre-2.jpg"]
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Pesebre",
+    desc:"Sagrada Familia y árbol de Navidad sobre su bandeja.",
+    price:0, image:"IMG/impresion3d/pesebre.jpg", pos:"50% 75%"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Chiche Grinch porta dulces",
+    desc:"Se abre para guardar dulces y se cierra con su gorro navideño.",
+    price:0, image:"IMG/impresion3d/chiche-grinch-1.jpg", pos:"50% 65%",
+    mas:["IMG/impresion3d/chiche-grinch-2.jpg", "IMG/impresion3d/chiche-grinch-3.jpg"]
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Chiches arbolito",
+    desc:"Arbolitos de malla que se abren, decorados con guirnaldas y estrella.",
+    price:0, image:"IMG/impresion3d/chiches-arbolito.jpg"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Set de chiches Harry Potter",
+    desc:"Siete adornos inspirados en Harry Potter para colgar en el árbol.",
+    price:0, image:"IMG/impresion3d/chiches-harry-potter-1.jpg",
+    mas:["IMG/impresion3d/chiches-harry-potter-2.jpg", "IMG/impresion3d/chiches-harry-potter-3.jpg", "IMG/impresion3d/chiches-harry-potter-4.jpg"]
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Chiches personajes Harry Potter",
+    desc:"Set de tres personajes para colgar.",
+    price:0, image:"IMG/impresion3d/chiches-personajes-harry-potter.jpg"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Chiche tren Harry Potter",
+    desc:"Adorno calado con el tren a Hogwarts.",
+    price:0, image:"IMG/impresion3d/chiche-tren-harry-potter.jpg"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Decorativo Harry Potter navideño",
+    desc:"Escoba Nimbus 2000 con gorro navideño, sobre base nevada.",
+    price:0, image:"IMG/impresion3d/decorativo-harry-potter.jpg", pos:"50% 65%"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Chiches galleta de jengibre",
+    desc:"Galletas de jengibre con bufanda, listas para regalar.",
+    price:0, image:"IMG/impresion3d/chiches-jengibre.jpg", pos:"50% 60%"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Galleta de jengibre gigante",
+    desc:"Decoración navideña en tamaño grande.",
+    price:0, image:"IMG/impresion3d/jengibre-gigante.jpg", pos:"50% 40%"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Aros galleta de jengibre",
+    desc:"Aros colgantes para usar en Navidad.",
+    price:0, image:"IMG/impresion3d/aros-jengibre.jpg", pos:"50% 70%"
+  },
+  {
+    category:"impresion3d", sub:"celebraciones",
+    name:"Toppers de Halloween",
+    desc:"Fantasmas para decorar tortas y cupcakes.",
+    price:0, image:"IMG/impresion3d/toppers-halloween.jpg", pos:"50% 40%"
+  },
+
+  // ── IMPRESIÓN 3D · moldes ──
+  {
+    category:"impresion3d", sub:"moldes",
+    name:"Moldes Hot Wheels",
+    desc:"Auto y rueda en llamas, con cortador y marcador para la galleta.",
+    price:0, image:"IMG/impresion3d/molde-hot-wheels-1.jpg", pos:"50% 40%",
+    mas:["IMG/impresion3d/molde-hot-wheels-2.jpg"]
+  },
+  {
+    category:"impresion3d", sub:"moldes",
+    name:"Molde Pascuero (Papá Noel)",
+    desc:"Cortador de galleta con forma de Papá Noel, impreso en PLA de grado alimentario.",
+    price:0, image:"IMG/impresion3d/Molde navidad Pascuero.jpg", pos:"55% 50%"
+  },
+  {
+    category:"impresion3d", sub:"moldes",
+    name:"Molde Reno navideño",
+    desc:"Cortador de galleta con forma de reno, impreso en PLA de grado alimentario.",
+    price:0, image:"IMG/impresion3d/Molde reno.jpg", pos:"50% 30%"
+  },
+  {
+    category:"impresion3d", sub:"moldes",
+    name:"Molde Casita",
+    desc:"Cortador de galleta con forma de casita. Ideal para galletas decoradas de Navidad.",
+    price:0, image:"IMG/impresion3d/Molde casita.jpg"
+  },
   {
     category:"impresion3d", sub:"moldes",
     name:"Set cortadores de galleta navideños",
@@ -679,122 +878,12 @@ const PRODUCTS = [
     desc:"Set completo de moldes para galletas navideñas impresos en 3D. Varios diseños incluidos.",
     price:0, image:"IMG/impresion3d/Moldes navidad 1.jpg"
   },
-  {
-    category:"impresion3d", sub:"moldes",
-    name:"Molde Pascuero (Papá Noel)",
-    desc:"Cortador de galleta con forma de Papá Noel, impreso en PLA de grado alimentario.",
-    price:0, image:"IMG/impresion3d/Molde navidad Pascuero.jpg"
-  },
-  {
-    category:"impresion3d", sub:"moldes",
-    name:"Molde Reno navideño",
-    desc:"Cortador de galleta con forma de reno, impreso en PLA de grado alimentario.",
-    price:0, image:"IMG/impresion3d/Molde reno.jpg"
-  },
-  {
-    category:"impresion3d", sub:"moldes",
-    name:"Molde Casita",
-    desc:"Cortador de galleta con forma de casita. Ideal para galletas decoradas de Navidad.",
-    price:0, image:"IMG/impresion3d/Molde casita.jpg"
-  },
-
-  // ── JOYAS · Pulseras ────────────────────────────
-  { category:"joyas", sub:"pulseras", name:"Pulsera cordón rojo con estrella", desc:"Cordón trenzado rojo ajustable, dije estrella tono bronce.", price:11000, image:"IMG/joyas/pulseras/pulsera-cordon-rojo-estrella.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera cadena con medallón corazón", desc:"Cadena fina dorada, medallón corazón texturado.", price:10000, image:"IMG/joyas/pulseras/pulsera-cadena-medallon-corazon.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera perlas barrocas plata", desc:"Cadena de plata con perlas barrocas irregulares, ajustable.", price:8000, image:"IMG/joyas/pulseras/pulsera-perlas-barrocas-plata.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera cadena con dije estrella", desc:"Cadena dorada de eslabón clip, dije estrella calada.", price:8000, image:"IMG/joyas/pulseras/pulsera-cadena-dije-estrella.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera perlas plata", desc:"Perlas pequeñas engarzadas en cadena de plata, ajustable.", price:8000, image:"IMG/joyas/pulseras/pulsera-perlas-plata.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera perlas taupe con estrella", desc:"Perlas color taupe, cadena dorada y dije estrella.", price:10000, image:"IMG/joyas/pulseras/pulsera-perlas-taupe-estrella.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera cristales turquesa", desc:"Cristales facetados color turquesa con eslabones dorados.", price:13000, image:"IMG/joyas/pulseras/pulsera-cristales-turquesa.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera malla plata", desc:"Malla de cadenas finas entrelazadas, tono plata.", price:10000, image:"IMG/joyas/pulseras/pulsera-malla-plata.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera cristales champagne", desc:"Cristales facetados color champagne, ajuste elástico.", price:10000, image:"IMG/joyas/pulseras/pulsera-cristales-champagne.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera cadena con dije de cuarzo", desc:"Cadena de eslabones gruesos dorados, dije corazón de cuarzo.", price:14000, image:"IMG/joyas/pulseras/pulsera-cadena-dije-cuarzo.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera cristales negros", desc:"Cristales facetados negros con separadores dorados.", price:11000, image:"IMG/joyas/pulseras/pulsera-cristales-negros.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera labradorita con medallón", desc:"Cuentas de labradorita natural, dije medallón grabado.", price:16000, image:"IMG/joyas/pulseras/pulsera-labradorita-medallon.jpeg" },
-  { category:"joyas", sub:"pulseras", name:"Pulsera cristales rojos", desc:"Cristales facetados color rojo con separadores dorados.", price:11000, image:"IMG/joyas/pulseras/pulsera-cristales-rojos.jpeg" },
-
-  // ── JOYAS · Collares ────────────────────────────
-  { category:"joyas", sub:"collares", name:"Collar cristales ámbar con dije corazón", desc:"Cristales facetados ámbar, dije circular bicolor con corazón.", price:20000, image:"IMG/joyas/collares/collar-cristales-ambar-corazon.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cuarzo rosa con dije corazón", desc:"Cuentas de cuarzo rosa natural, cierre toggle dorado y dije corazón.", price:27000, image:"IMG/joyas/collares/collar-cuarzo-rosa-corazon.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cadena clip con dije ágata", desc:"Cadena de eslabón clip dorada, dije de ágata veteada negra.", price:18000, image:"IMG/joyas/collares/collar-clip-agata.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cadena clip con dije corazón calado", desc:"Cadena de eslabón clip dorada, dije corazón calado con cristal.", price:20000, image:"IMG/joyas/collares/collar-clip-corazon-calado.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar doble hebra turquesa", desc:"Dos hebras: cuentas turquesa y cadena fina con dije colgante.", price:22000, image:"IMG/joyas/collares/collar-doble-hebra-turquesa.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cadena de discos dorados", desc:"Eslabones circulares planos con terminación dorada brillante.", price:16000, image:"IMG/joyas/collares/collar-discos-dorados.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cordón con dije de aros", desc:"Cordón de gamuza negro, dije de aros entrelazados dorados, ajustable.", price:15000, image:"IMG/joyas/collares/collar-cordon-aros.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar doble hebra cristales granate", desc:"Cadena clip dorada y hebra de cristales facetados color granate.", price:22000, image:"IMG/joyas/collares/collar-doble-hebra-granate.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cristales negros con dije", desc:"Cristales facetados negros y dorados, dije colgante escalonado.", price:24000, image:"IMG/joyas/collares/collar-cristales-negros.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cadena clip con dije de cuarzo", desc:"Cadena de eslabón clip dorada, dije corazón de cuarzo cristal.", price:20000, image:"IMG/joyas/collares/collar-clip-corazon-cristal.jpeg" },
-  { category:"joyas", sub:"collares", name:"Collar cordón con dije estrella", desc:"Cordón negro ajustable, dije estrella dorada grabada.", price:12000, image:"IMG/joyas/collares/collar-cordon-estrella.jpeg" },
-
-  // ── JOYAS · Aros ────────────────────────────────
-  { category:"joyas", sub:"aros", name:"Aros luna y estrella plata", desc:"Aros de plata con diseño de luna creciente y estrella.", price:8000, image:"IMG/joyas/aros/aros-luna-estrella-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros hoja monstera plata", desc:"Aros colgantes de plata con calado tipo hoja de monstera.", price:8000, image:"IMG/joyas/aros/aros-hoja-monstera-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros hoja monstera dorada", desc:"Aros colgantes dorados con calado tipo hoja de monstera.", price:8000, image:"IMG/joyas/aros/aros-hoja-monstera-dorada.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros estrella dorada", desc:"Aros stud de estrella dorada texturada, tamaño grande.", price:8000, image:"IMG/joyas/aros/aros-estrella-dorada.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros rayo dorado", desc:"Aros colgantes dorados con dije de rayo.", price:8000, image:"IMG/joyas/aros/aros-rayo-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros flor con piedra negra", desc:"Aros dorados calados con flor y dije de piedra negra facetada.", price:10000, image:"IMG/joyas/aros/aros-flor-piedra-negra.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros colgante piedra negra", desc:"Aros dorados con doble piedra negra colgante.", price:12000, image:"IMG/joyas/aros/aros-aro-colgante-negro.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros con piedras color durazno", desc:"Aros dorados con piedras naturales tono durazno colgantes.", price:14500, image:"IMG/joyas/aros/aros-aro-piedras-durazno.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros hoja corazón plata", desc:"Aros de plata colgantes con calado tipo hoja en forma de corazón.", price:8000, image:"IMG/joyas/aros/aros-hoja-corazon-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros estrella plata texturada", desc:"Aros stud de estrella en plata con textura martillada.", price:8000, image:"IMG/joyas/aros/aros-estrella-plata-texturada.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros botón con turquesa", desc:"Aros stud dorados texturados con doble cuenta turquesa colgante.", price:14500, image:"IMG/joyas/aros/aros-boton-turquesa.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros hoja con piedra negra", desc:"Aros stud dorados con hoja y dije de piedra negra colgante.", price:8000, image:"IMG/joyas/aros/aros-hoja-piedra-negra.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros cuarzo transparente", desc:"Aros stud dorados con dije de cuarzo transparente colgante.", price:8000, image:"IMG/joyas/aros/aros-cuarzo-transparente.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazón cuarzo blanco", desc:"Aros stud dorados con dije corazón de cuarzo blanco.", price:16500, image:"IMG/joyas/aros/aros-corazon-cuarzo-blanco.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros cuarzo rosa cuadrado", desc:"Aros stud cuadrados plateados con dije de cuarzo rosa.", price:6000, image:"IMG/joyas/aros/aros-cuarzo-rosa-cuadrado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros rodonita", desc:"Aros colgantes dorados con piedra natural rodonita.", price:8000, image:"IMG/joyas/aros/aros-rodonita.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros rectángulo con piedra roja", desc:"Aros stud rectangulares dorados con dije de piedra roja.", price:8000, image:"IMG/joyas/aros/aros-rectangulo-piedra-roja.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros disco tejido negro", desc:"Aros stud de plata con disco tejido en fibra negra.", price:8000, image:"IMG/joyas/aros/aros-disco-tejido-negro.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros marquesa plata", desc:"Aros stud de plata en forma de marquesa abierta con cristal.", price:8000, image:"IMG/joyas/aros/aros-marquesa-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros trébol dorado", desc:"Aros stud de trébol de la suerte, tono dorado.", price:6000, image:"IMG/joyas/aros/aros-trebol-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazón con brillantes", desc:"Aros stud de corazón en plata con circonias.", price:6000, image:"IMG/joyas/aros/aros-corazon-brillantes.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros racimo de estrellas", desc:"Aros stud con racimo de tres estrellas doradas.", price:6000, image:"IMG/joyas/aros/aros-racimo-estrellas.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazón con rayos", desc:"Aros stud de corazón dorado con textura de rayos grabados.", price:6000, image:"IMG/joyas/aros/aros-corazon-rayos.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros flor plata", desc:"Aros stud de flor en plata con textura martillada.", price:5000, image:"IMG/joyas/aros/aros-flor-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros mariposa plata", desc:"Aros stud de mariposa en plata con detalle calado.", price:5000, image:"IMG/joyas/aros/aros-mariposa-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros cadena larga con piedras negras", desc:"Aros de plata con cadena larga de cuentas negras facetadas.", price:8000, image:"IMG/joyas/aros/aros-cadena-larga-negra.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros medalla Virgen", desc:"Aros dorados con medalla ovalada colgante de la Virgen.", price:8000, image:"IMG/joyas/aros/aros-medalla-virgen.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros cadena clip bicolor", desc:"Aros colgantes dorados con cadena mixta torcida y eslabón clip.", price:8000, image:"IMG/joyas/aros/aros-cadena-clip-bicolor.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazón abierto dorado", desc:"Aros colgantes en forma de corazón abierto, tono dorado.", price:8000, image:"IMG/joyas/aros/aros-corazon-abierto-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros rombo con piedra ámbar", desc:"Aros stud rombo dorado con dije de piedra color ámbar.", price:6000, image:"IMG/joyas/aros/aros-rombo-piedra-ambar.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros óvalo con cuarzo rosa", desc:"Aros stud ovalados en plata con dije de cuarzo rosa.", price:8000, image:"IMG/joyas/aros/aros-ovalo-cuarzo-rosa.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros infinito dorado", desc:"Aros stud con símbolo de infinito, tono dorado.", price:8000, image:"IMG/joyas/aros/aros-infinito-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros disco tejido rosa", desc:"Aros stud en plata con disco tejido en fibra rosa.", price:8000, image:"IMG/joyas/aros/aros-disco-tejido-rosa.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros disco tejido rojo", desc:"Aros stud dorados con disco tejido en fibra roja.", price:8000, image:"IMG/joyas/aros/aros-disco-tejido-rojo.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros gota con piedra roja", desc:"Aros stud en forma de gota, plata, con dije de piedra roja.", price:8000, image:"IMG/joyas/aros/aros-gota-piedra-roja.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros colgantes flor dorada", desc:"Aros colgantes dorados con dije de flor calada de cinco pétalos.", price:6000, image:"IMG/joyas/aros/aros-colgante-flor-dorada.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros roseta calada dorada", desc:"Aros colgantes dorados con dije circular calado tipo roseta.", price:6000, image:"IMG/joyas/aros/aros-roseta-calada-dorada.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros orgánicos plata", desc:"Aros de plata con forma de aro orgánico irregular.", price:6000, image:"IMG/joyas/aros/aros-organico-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros leopardo dorado", desc:"Aros stud con rostro de leopardo calado, tono dorado.", price:5000, image:"IMG/joyas/aros/aros-leopardo-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros aro con estrella colgante", desc:"Aros de aro dorado con dije de estrella colgante.", price:8000, image:"IMG/joyas/aros/aros-aro-estrella-colgante.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros triángulo dorado", desc:"Aros stud de triángulo abierto, tono dorado.", price:5000, image:"IMG/joyas/aros/aros-triangulo-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros espina de pescado", desc:"Aros stud con forma de espina de pescado, tono dorado.", price:5000, image:"IMG/joyas/aros/aros-espina-pescado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros barra con piedra ámbar", desc:"Aros stud de barra dorada con dije de piedra color ámbar.", price:6000, image:"IMG/joyas/aros/aros-barra-piedra-ambar.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazón texturado plata", desc:"Aros stud de corazón en plata con textura punteada.", price:6000, image:"IMG/joyas/aros/aros-corazon-texturado-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros trébol plata", desc:"Aros stud de trébol de la suerte, tono plata texturado.", price:6000, image:"IMG/joyas/aros/aros-trebol-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazones dobles dorado", desc:"Aros stud de dos corazones entrelazados, tono dorado.", price:6000, image:"IMG/joyas/aros/aros-corazones-dobles-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros estrella fugaz plata", desc:"Aros stud de estrella fugaz con circonias, tono plata.", price:6000, image:"IMG/joyas/aros/aros-estrella-fugaz-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros eslabones ovalados dorado", desc:"Aros stud de eslabones ovalados entrelazados, tono dorado.", price:5000, image:"IMG/joyas/aros/aros-eslabones-ovalados-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazón con perla blanca", desc:"Aros colgantes con dije de corazón dorado y perla blanca abombada.", price:8000, image:"IMG/joyas/aros/aros-corazon-perla-blanca.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros cristal ámbar", desc:"Aros tipo leverback en plata con cristal facetado color ámbar.", price:8000, image:"IMG/joyas/aros/aros-cristal-ambar.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros aro con estrellas doradas", desc:"Aros de aro dorado con doble dije de estrella calada colgante.", price:8000, image:"IMG/joyas/aros/aros-aro-estrellas-doradas.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros rayo relámpago dorado", desc:"Aros stud en forma de rayo, tono dorado brillante.", price:8000, image:"IMG/joyas/aros/aros-rayo-relampago-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros bolita dorada", desc:"Aros stud de bolita lisa, tono dorado.", price:5000, image:"IMG/joyas/aros/aros-bolita-dorada.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros aro acanalado dorado", desc:"Aros de aro grueso con textura acanalada, tono dorado.", price:5000, image:"IMG/joyas/aros/aros-aro-acanalado-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros corazón abierto texturado dorado", desc:"Aros stud de corazón abierto con textura martillada, tono dorado.", price:6000, image:"IMG/joyas/aros/aros-corazon-abierto-texturado-dorado.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros abeja dorada", desc:"Aros stud de abeja dorada con detalle de pavé.", price:8000, image:"IMG/joyas/aros/aros-abeja-dorada.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros mariposa plata con brillantes", desc:"Aros stud de mariposa en plata con detalle de circonias.", price:6000, image:"IMG/joyas/aros/aros-mariposa-plata-brillantes.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros piedra lila", desc:"Aros tipo leverback dorados con esfera de piedra natural color lila.", price:8000, image:"IMG/joyas/aros/aros-piedra-lila.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros con piedra naranja", desc:"Aros stud plateados con cuenta colgante color naranja.", price:6000, image:"IMG/joyas/aros/aros-piedra-naranja.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros aro con estrellas plata", desc:"Aro fino de plata con racimo de estrellas en la base.", price:8000, image:"IMG/joyas/aros/aros-aro-estrellas-plata.jpeg" },
-  { category:"joyas", sub:"aros", name:"Aros rombo ámbar dorado", desc:"Aros stud rombo dorado con dije de piedra ámbar colgante.", price:6000, image:"IMG/joyas/aros/aros-rombo-ambar-dos.jpeg" },
 ];
 
 /* ─── Configuración ───────────────────────────────── */
 const CAT_LABEL = {
   papeleria:   "Papelería",
   impresion3d: "Impresión 3D",
-  joyas:       "Joyas",
 };
 
 const SUB_LABEL = {
@@ -804,28 +893,29 @@ const SUB_LABEL = {
   toppers:  "Toppers para Torta",
   varios:   "Varios",
   // Impresión 3D
-  maceteros:"Maceteros",
-  figuras:  "Figuras Personalizadas",
+  llaveros: "Llaveros & Clickers",
+  empresas: "Para Empresas",
+  accesorios:"Accesorios & Hogar",
+  figuras:  "Figuras & Maceteros",
+  celebraciones:"Navidad & Celebraciones",
   moldes:   "Cortadores de Galleta",
-  // Joyas
-  pulseras: "Pulseras",
-  collares: "Collares",
-  aros:     "Aros",
 };
 
-const SUB_ORDER = [
-  "agendas","stickers","toppers","varios",
-  "maceteros","figuras","moldes",
-  "pulseras","collares","aros"
-];
-
-const CAT_ORDER = ["papeleria","impresion3d","joyas"];
+const SUB_ORDER = ["agendas","stickers","toppers","varios","llaveros","empresas","accesorios","figuras","celebraciones","moldes"];
+const CAT_ORDER = ["papeleria","impresion3d"];
 
 const ICONS = {
   papeleria: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
   impresion3d: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
-  joyas: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>`,
 };
+
+/* Pasos para pedir, se muestran al inicio de Impresión 3D */
+const PASOS_3D = `
+  <ol class="pasos">
+    <li><span class="n">1</span><div><strong>Cuéntanos tu idea</strong>Mándanos una foto, un dibujo o una referencia por WhatsApp.</div></li>
+    <li><span class="n">2</span><div><strong>Definimos los detalles</strong>Vemos juntos el tamaño, el color y el precio.</div></li>
+    <li><span class="n">3</span><div><strong>La imprimimos</strong>Preparamos tu pieza y coordinamos la entrega.</div></li>
+  </ol>`;
 
 const fmt = new Intl.NumberFormat('es-CL', { style:'currency', currency:'CLP', maximumFractionDigits:0 });
 const WA = "https://wa.me/56978688711";
@@ -833,12 +923,14 @@ const WA = "https://wa.me/56978688711";
 /* ─── Render ─────────────────────────────────────── */
 const main    = document.getElementById('main');
 const emptyEl = document.getElementById('empty');
+const vitrina = document.getElementById('vitrina');
 let activeFilter = 'todos';
 let searchTerm   = '';
 
 function render() {
   main.innerHTML = '';
   let totalShown = 0;
+  vitrina.hidden = activeFilter === 'papeleria' || searchTerm !== '';
 
   CAT_ORDER.forEach(cat => {
     if (activeFilter !== 'todos' && activeFilter !== cat) return;
@@ -852,36 +944,30 @@ function render() {
 
     const section = document.createElement('section');
     section.className = `cat-section cat-${cat}`;
+    section.id = `cat-${cat}`;
 
-    const hasSubcats = items.some(p => p.sub);
-    let bodyHTML = '';
-
-    if (hasSubcats) {
-      const subsPresent = [...new Set(items.map(p => p.sub || 'otros'))];
-      const ordered = [
-        ...SUB_ORDER.filter(s => subsPresent.includes(s)),
-        ...subsPresent.filter(s => !SUB_ORDER.includes(s)),
-      ];
-      bodyHTML = ordered.map(sub => {
-        const subItems = items.filter(p => (p.sub || 'otros') === sub);
-        const label = SUB_LABEL[sub] || (sub.charAt(0).toUpperCase() + sub.slice(1));
-        return `
-          <div class="subcategory">
-            <div class="sub-heading">${label} <span style="opacity:.6;font-weight:400;">(${subItems.length})</span></div>
-            <div class="grid">${subItems.map(cardHTML).join('')}</div>
-          </div>`;
-      }).join('');
-    } else {
-      bodyHTML = `<div class="grid">${items.map(cardHTML).join('')}</div>`;
-    }
+    const subsPresent = [...new Set(items.map(p => p.sub || 'otros'))];
+    const ordered = [
+      ...SUB_ORDER.filter(s => subsPresent.includes(s)),
+      ...subsPresent.filter(s => !SUB_ORDER.includes(s)),
+    ];
+    const bodyHTML = ordered.map(sub => {
+      const subItems = items.filter(p => (p.sub || 'otros') === sub);
+      const label = SUB_LABEL[sub] || (sub.charAt(0).toUpperCase() + sub.slice(1));
+      return `
+        <div class="subcategory" id="sub-${sub}">
+          <div class="sub-heading"><h3>${label}</h3></div>
+          <div class="grid">${subItems.map(cardHTML).join('')}</div>
+        </div>`;
+    }).join('');
 
     section.innerHTML = `
       <div class="cat-heading">
-        <span class="dot"></span>
         <h2>${CAT_LABEL[cat]}</h2>
         <span class="count">${items.length} producto${items.length === 1 ? '' : 's'}</span>
-        <span class="rule"></span>
       </div>
+      ${cat === 'impresion3d' && !searchTerm ? PASOS_3D : ''}
+      ${!searchTerm && ordered.length > 1 ? `<div class="indice">${ordered.map(x => `<button data-sub="${x}">${SUB_LABEL[x] || x}</button>`).join('')}</div>` : ''}
       ${bodyHTML}`;
 
     main.appendChild(section);
@@ -891,8 +977,14 @@ function render() {
 }
 
 function cardHTML(p) {
-  const media = p.image
-    ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+  const foto = (src, i) => `<img src="${src}" alt="${p.name}${i ? ', foto ' + (i + 1) : ''}" loading="lazy"${p.pos && !i ? ` style="object-position:${p.pos}"` : ''}>`;
+  const media = p.mas
+    ? `<div class="tira">${[p.image, ...p.mas].map(foto).join('')}</div>
+       <button class="gira ant" data-gira="-1" aria-label="Foto anterior de ${p.name}">‹</button>
+       <button class="gira sig" data-gira="1" aria-label="Foto siguiente de ${p.name}">›</button>
+       <span class="nfotos">${p.mas.length + 1} fotos</span>`
+    : p.image
+    ? foto(p.image, 0)
     : `<div class="icon-wrap">${ICONS[p.category]}</div>`;
 
   const priceHTML = p.price
@@ -905,13 +997,12 @@ function cardHTML(p) {
     <div class="card cat-${p.category}">
       <div class="media">${media}</div>
       <div class="body">
-        <span class="pill">${CAT_LABEL[p.category]}</span>
-        <h3>${p.name}</h3>
+        <h4>${p.name}</h4>
         <p class="desc">${p.desc}</p>
         <div class="footer">
           ${priceHTML}
-          <a class="btn-wa" href="${WA}?text=${msg}" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <a class="btn btn-wa" href="${WA}?text=${msg}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Pedir
           </a>
         </div>
@@ -920,13 +1011,38 @@ function cardHTML(p) {
 }
 
 /* ─── Eventos ─────────────────────────────────────── */
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  // Deja un enlace directo para compartir, por ejemplo amcreaciones.cl/#impresion3d
+  history.replaceState(null, '', f === 'todos' ? location.pathname : '#' + f);
+  render();
+}
+
 document.getElementById('filters').addEventListener('click', e => {
   const btn = e.target.closest('button');
+  if (btn) setFilter(btn.dataset.filter);
+});
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-ir]');
   if (!btn) return;
-  document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  activeFilter = btn.dataset.filter;
-  render();
+  const ir = btn.dataset.ir;
+  searchTerm = document.getElementById('search').value = '';
+  const esCategoria = CAT_ORDER.includes(ir);
+  setFilter(esCategoria ? ir : 'impresion3d');
+  document.getElementById(esCategoria ? 'cat-' + ir : 'sub-' + ir).scrollIntoView();
+});
+
+main.addEventListener('click', e => {
+  const sub = e.target.closest('[data-sub]');
+  if (sub) return document.getElementById('sub-' + sub.dataset.sub).scrollIntoView();
+  const gira = e.target.closest('[data-gira]');
+  if (!gira) return;
+  const tira = gira.parentElement.querySelector('.tira');
+  const n = tira.children.length;
+  const i = Math.round(tira.scrollLeft / tira.clientWidth) + Number(gira.dataset.gira);
+  tira.scrollTo({ left: ((i + n) % n) * tira.clientWidth });
 });
 
 document.getElementById('search').addEventListener('input', e => {
@@ -934,7 +1050,8 @@ document.getElementById('search').addEventListener('input', e => {
   render();
 });
 
-render();
+const inicial = location.hash.slice(1);
+if (CAT_ORDER.includes(inicial)) setFilter(inicial); else render();
 </script>
 </body>
 </html>
